@@ -4,23 +4,28 @@
 
 const header = document.getElementById("header");
 
-window.addEventListener("scroll", () => {
+if (header) {
 
-    if (window.scrollY > 80) {
+    window.addEventListener("scroll", () => {
 
-        header.style.background = "#ffffff";
-        header.style.boxShadow = "0 10px 35px rgba(0,0,0,.08)";
-        header.style.padding = "18px 0";
+        if (window.scrollY > 80) {
 
-    } else {
+            header.style.background = "#ffffff";
+            header.style.boxShadow = "0 10px 35px rgba(0,0,0,.08)";
+            header.style.padding = "18px 0";
 
-        header.style.background = "transparent";
-        header.style.boxShadow = "none";
-        header.style.padding = "28px 0";
+        } else {
 
-    }
+            header.style.background = "transparent";
+            header.style.boxShadow = "none";
+            header.style.padding = "28px 0";
 
-});
+        }
+
+    });
+
+}
+
 
 
 /*=====================================
@@ -31,15 +36,14 @@ const revealElements = document.querySelectorAll(
     ".hero-text, .hero-image, .sobre-image, .sobre-text, .card, .diferencial-card, .foto, .depoimento, .faq-item, .cta, .contato"
 );
 
-const revealOnScroll = () => {
 
-    revealElements.forEach((element) => {
+function revealOnScroll(){
 
-        const windowHeight = window.innerHeight;
+    revealElements.forEach(element => {
 
         const revealTop = element.getBoundingClientRect().top;
 
-        if (revealTop < windowHeight - 100) {
+        if(revealTop < window.innerHeight - 100){
 
             element.classList.add("active");
 
@@ -47,11 +51,14 @@ const revealOnScroll = () => {
 
     });
 
-};
+}
+
 
 window.addEventListener("scroll", revealOnScroll);
 
 revealOnScroll();
+
+
 
 
 /*=====================================
@@ -62,157 +69,250 @@ const counters = document.querySelectorAll(".numeros h3");
 
 let started = false;
 
-window.addEventListener("scroll", () => {
+
+window.addEventListener("scroll",()=>{
 
     const section = document.querySelector(".numeros");
 
-    if (!section) return;
-    if (started) return;
+
+    if(!section) return;
+
+    if(started) return;
+
 
     const top = section.getBoundingClientRect().top;
 
-    if (top < window.innerHeight - 100) {
+
+    if(top < window.innerHeight - 100){
+
 
         started = true;
 
-        counters.forEach(counter => {
+
+        counters.forEach(counter=>{
+
 
             const original = counter.innerText;
+
             const hasPercent = original.includes("%");
+
             const hasPlus = original.includes("+");
 
-            const target = parseInt(original.replace(/\D/g, ""));
+
+            const target = parseInt(original.replace(/\D/g,""));
+
 
             let current = 0;
+
             const increment = target / 70;
 
-            const update = () => {
+
+
+            function update(){
+
 
                 current += increment;
 
-                if (current < target) {
 
-                    const value = Math.floor(current);
+                if(current < target){
 
-                    if (hasPlus) {
+
+                    let value = Math.floor(current);
+
+
+                    if(hasPlus){
+
                         counter.innerHTML = "+" + value;
-                    } else if (hasPercent) {
+
+                    } 
+                    else if(hasPercent){
+
                         counter.innerHTML = value + "%";
-                    } else {
+
+                    } 
+                    else {
+
                         counter.innerHTML = value;
+
                     }
+
 
                     requestAnimationFrame(update);
 
-                } else {
 
-                    if (hasPlus) {
+                }else{
+
+
+                    if(hasPlus){
+
                         counter.innerHTML = "+" + target;
-                    } else if (hasPercent) {
-                        counter.innerHTML = target + "%";
-                    } else {
-                        counter.innerHTML = target;
+
                     }
+                    else if(hasPercent){
+
+                        counter.innerHTML = target + "%";
+
+                    }
+                    else{
+
+                        counter.innerHTML = target;
+
+                    }
+
 
                 }
 
-            };
+
+            }
+
 
             update();
 
+
         });
+
 
     }
 
+
 });
+
+
+
 
 
 /*=====================================
         FAQ
 =====================================*/
 
+
 const faqQuestions = document.querySelectorAll(".faq-question");
 
-faqQuestions.forEach(question => {
 
-    question.addEventListener("click", () => {
+if(faqQuestions.length){
+
+
+faqQuestions.forEach(question=>{
+
+
+    question.addEventListener("click",()=>{
+
 
         const answer = question.nextElementSibling;
 
-        document.querySelectorAll(".faq-answer").forEach(item => {
 
-            if (item !== answer) {
+        document.querySelectorAll(".faq-answer").forEach(item=>{
+
+
+            if(item !== answer){
 
                 item.style.maxHeight = null;
 
             }
 
+
         });
 
-        if (answer.style.maxHeight) {
+
+
+        if(answer.style.maxHeight){
+
 
             answer.style.maxHeight = null;
 
-        }
 
-        else {
+        }else{
+
 
             answer.style.maxHeight = answer.scrollHeight + "px";
 
+
         }
+
 
     });
 
+
 });
+
+
+}
+
+
+
+
 
 
 /*=====================================
         PARALLAX HERO
 =====================================*/
 
+
 const heroImage = document.querySelector(".hero-image img");
 
-window.addEventListener("scroll", () => {
 
-    if (!heroImage) return;
+if(heroImage){
+
+
+window.addEventListener("scroll",()=>{
+
 
     const offset = window.scrollY * 0.08;
 
+
     heroImage.style.transform =
-        `translateY(${offset}px)`;
+    `translateY(${offset}px)`;
+
 
 });
+
+
+}
+
+
+
+
+
 
 
 /*=====================================
         BOTÃO VOLTAR AO TOPO
 =====================================*/
 
+
 const button = document.createElement("button");
+
 
 button.innerHTML = "↑";
 
+
 button.classList.add("back-top");
+
 
 document.body.appendChild(button);
 
-window.addEventListener("scroll", () => {
 
-    if (window.scrollY > 500) {
+
+window.addEventListener("scroll",()=>{
+
+
+    if(window.scrollY > 500){
 
         button.classList.add("show");
 
-    }
-
-    else {
+    }else{
 
         button.classList.remove("show");
 
     }
 
+
 });
 
-button.addEventListener("click", () => {
+
+
+button.addEventListener("click",()=>{
+
 
     window.scrollTo({
 
@@ -222,74 +322,175 @@ button.addEventListener("click", () => {
 
     });
 
+
 });
+
+
+
+
+
 
 
 /*=====================================
         LINK ATIVO MENU
 =====================================*/
 
+
 const sections = document.querySelectorAll("section");
 
 const navLinks = document.querySelectorAll("nav a");
 
-window.addEventListener("scroll", () => {
+
+
+if(sections.length && navLinks.length){
+
+
+window.addEventListener("scroll",()=>{
+
 
     let current = "";
 
-    sections.forEach(section => {
+
+    sections.forEach(section=>{
+
 
         const sectionTop = section.offsetTop - 120;
 
-        if (pageYOffset >= sectionTop) {
+
+        if(pageYOffset >= sectionTop){
 
             current = section.getAttribute("id");
 
         }
 
+
     });
 
-    navLinks.forEach(link => {
+
+
+    navLinks.forEach(link=>{
+
 
         link.classList.remove("active");
 
-        if (link.getAttribute("href") === "#" + current) {
+
+
+        if(link.getAttribute("href") === "#" + current){
 
             link.classList.add("active");
 
         }
 
+
     });
 
+
+
 });
+
+
+}
+
+
+
+
+
+
 
 
 /*=====================================
         EFEITO NOS CARDS
 =====================================*/
 
+
 const cards = document.querySelectorAll(".card");
 
-cards.forEach(card => {
 
-    card.addEventListener("mousemove", (e)=>{
+if(cards.length){
+
+
+cards.forEach(card=>{
+
+
+    card.addEventListener("mousemove",(e)=>{
+
 
         const rect = card.getBoundingClientRect();
+
 
         const x = e.clientX - rect.left;
 
         const y = e.clientY - rect.top;
+
+
 
         card.style.background =
         `radial-gradient(circle at ${x}px ${y}px,
         rgba(255,255,255,.9),
         #ffffff 60%)`;
 
+
     });
+
+
 
     card.addEventListener("mouseleave",()=>{
 
+
         card.style.background="#fff";
+
+
+    });
+
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+/*=====================================
+        MENU MOBILE
+=====================================*/
+
+
+const btnMenu = document.querySelector("#btn-menu");
+
+const menu = document.querySelector("#menu");
+
+
+
+if(btnMenu && menu){
+
+
+btnMenu.addEventListener("click",()=>{
+
+
+    menu.classList.toggle("active");
+
+
+});
+
+
+}
+/*=====================================
+        FECHAR MENU AO CLICAR NO LINK
+=====================================*/
+
+const menuLinks = document.querySelectorAll("#menu a");
+
+menuLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        menu.classList.remove("active");
 
     });
 

@@ -131,31 +131,8 @@ nav a{
 
 }
 
-nav a::after{
 
-    content:"";
 
-    position:absolute;
-
-    left:0;
-
-    bottom:-8px;
-
-    width:0;
-
-    height:2px;
-
-    background:var(--primary);
-
-    transition:.3s;
-
-}
-
-nav a:hover::after{
-
-    width:100%;
-
-}
 
 nav a:hover{
 
@@ -245,51 +222,7 @@ nav a:hover{
 
 }
 
-.hero::before{
 
-    content:"";
-
-    width:700px;
-
-    height:700px;
-
-    position:absolute;
-
-    right:-180px;
-
-    top:-180px;
-
-    background:#F6E6E9;
-
-    border-radius:50%;
-
-    filter:blur(80px);
-
-    opacity:.9;
-
-}
-
-.hero::after{
-
-    content:"";
-
-    width:500px;
-
-    height:500px;
-
-    position:absolute;
-
-    left:-180px;
-
-    bottom:-220px;
-
-    background:#F8F1F3;
-
-    border-radius:50%;
-
-    filter:blur(80px);
-
-}
 
 .hero-content{
 
@@ -377,57 +310,7 @@ nav a:hover{
 
 /* cartão flutuante */
 
-.hero-image::before{
 
-    content:"5★ Atendimento Premium";
-
-    position:absolute;
-
-    left:-20px;
-
-    top:110px;
-
-    background:#fff;
-
-    padding:18px 25px;
-
-    border-radius:18px;
-
-    box-shadow:var(--shadow);
-
-    z-index:10;
-
-    font-size:14px;
-
-    color:#777;
-
-}
-
-.hero-image::after{
-
-    content:"+3000 Pacientes";
-
-    position:absolute;
-
-    right:-20px;
-
-    bottom:90px;
-
-    background:#fff;
-
-    padding:18px 25px;
-
-    border-radius:18px;
-
-    box-shadow:var(--shadow);
-
-    z-index:10;
-
-    font-size:14px;
-
-    color:#777;
-
-}
 
 /*======================================
             ANIMAÇÕES
@@ -531,9 +414,9 @@ font-size:54px;
 
 }
 
-nav{
+#menu{
 
-display:none;
+display:block;
 
 }
 
@@ -549,26 +432,7 @@ display:none;
 
 }
 
-.sobre::before{
 
-    content:"";
-    position:absolute;
-
-    width:450px;
-    height:450px;
-
-    background:#F7ECEF;
-
-    border-radius:50%;
-
-    filter:blur(90px);
-
-    right:-150px;
-    top:80px;
-
-    opacity:.7;
-
-}
 
 .sobre .container{
 
@@ -595,28 +459,8 @@ display:none;
 
 /* cartão decorativo */
 
-.sobre-image::after{
 
-    content:"Estética Premium";
 
-    position:absolute;
-
-    bottom:30px;
-    right:-40px;
-
-    background:#fff;
-
-    padding:18px 28px;
-
-    border-radius:18px;
-
-    box-shadow:var(--shadow);
-
-    font-size:15px;
-
-    color:#777;
-
-}
 
 .sobre-text span{
 
@@ -1321,11 +1165,7 @@ nav a.active{
 
 }
 
-nav a.active::after{
 
-    width:100%;
-
-}
 
 /*=====================================
         SCROLLBAR
@@ -1733,5 +1573,437 @@ nav a.active::after{
 }
 
 
+
+}/* ================= RESPONSIVO MOBILE ================= */
+
+/* ================= MOBILE AJUSTES ================= */
+
+@media(max-width:768px){
+
+
+body{
+    overflow-x:hidden;
+}
+
+
+.container{
+
+    width:90%;
+
+}
+
+
+/* HEADER MOBILE */
+
+header{
+
+    padding:20px 0;
+
+}
+
+
+.logo img{
+
+    width:130px;
+
+}
+
+
+
+/* HERO */
+
+.hero{
+
+    min-height:auto;
+
+    padding:130px 0 80px;
+
+}
+
+
+
+
+
+
+.hero-content{
+
+    grid-template-columns:1fr;
+
+    gap:40px;
+
+    text-align:center;
+
+}
+
+
+.hero-text h1{
+
+    font-size:42px;
+
+    line-height:1.1;
+
+}
+
+
+.hero-text p{
+
+    font-size:15px;
+
+}
+
+
+.hero-buttons{
+
+    justify-content:center;
+
+}
+
+
+
+.hero-image img{
+
+    width:290px;
+
+}
+
+
+
+
+
+/* SOBRE */
+
+
+
+
+
+/* TITULOS */
+
+.section-title h2{
+
+    font-size:38px;
+
+}
+
+
+
+/* FOOTER */
+
+.footer-info{
+
+    grid-template-columns:1fr;
+
+}
+
+
+}
+/* MENU MOBILE */
+
+.menu-mobile{
+
+display:none;
+
+background:none;
+
+border:0;
+
+font-size:30px;
+
+color:var(--title);
+
+cursor:pointer;
+
+}
+
+
+@media(max-width:768px){
+
+
+.menu-mobile{
+
+display:block;
+
+}
+
+
+
+nav ul{
+
+flex-direction:column;
+
+gap:25px;
+
+text-align:center;
+
+}
+
+
+}
+@media(max-width:768px){
+
+.hero-content{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+
+.hero-text{
+
+    width:100%;
+
+}
+
+
+.hero-text h1{
+
+    font-size:42px;
+    word-break:normal;
+
+}
+
+
+.hero-image{
+
+    width:100%;
+
+}
+
+
+.hero-image img{
+
+    width:280px;
+    margin:auto;
+
+}
+
+}
+/* BOTÃO MOBILE */
+
+.menu-mobile{
+    display:none;
+    background:none;
+    border:0;
+    font-size:30px;
+    cursor:pointer;
+}
+
+
+/*=====================================
+        MENU MOBILE
+=====================================*/
+
+/*=====================================
+        MENU MOBILE FINAL
+=====================================*/
+
+.menu-mobile{
+
+    display:none;
+    background:none;
+    border:0;
+    font-size:30px;
+    color:var(--title);
+    cursor:pointer;
+
+}
+
+
+@media(max-width:768px){
+
+
+    header{
+
+        z-index:9999;
+
+    }
+
+
+    header .container{
+
+        position:relative;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:space-between;
+
+    }
+
+
+
+    .logo{
+
+        z-index:10001;
+
+    }
+
+
+
+    .menu-mobile{
+
+        display:block;
+
+        position:relative;
+
+        z-index:10001;
+
+    }
+
+
+
+    .btn-header{
+
+        display:none;
+
+    }
+
+
+
+    #menu{
+
+        position:absolute;
+
+        top:100%;
+
+        left:0;
+
+        width:100%;
+
+        background:#fff;
+
+        max-height:0;
+
+        overflow:hidden;
+
+        transition:.4s ease;
+
+        box-shadow:0 20px 40px rgba(0,0,0,.1);
+
+    }
+
+
+
+    #menu.active{
+
+        max-height:500px;
+
+        padding:30px 0;
+
+    }
+
+
+
+    #menu ul{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:25px;
+
+        text-align:center;
+
+    }
+
+
+
+}/* CORREÇÃO FINAL HEADER MOBILE */
+
+@media(max-width:768px){
+
+    header{
+        height:80px;
+        background:#fff;
+        z-index:9999;
+    }
+
+
+    header .container{
+
+        height:80px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+
+    }
+
+
+    .logo img{
+
+        width:130px;
+
+    }
+
+
+    .menu-mobile{
+
+        display:block;
+        position:relative;
+        z-index:10002;
+
+    }
+
+
+    #menu{
+
+        position:absolute;
+
+        top:80px;
+
+        left:0;
+
+        width:100%;
+
+        background:#fff;
+
+        z-index:9998;
+
+        max-height:0;
+
+        overflow:hidden;
+
+        transition:.4s ease;
+
+    }
+
+
+    #menu.active{
+
+        max-height:400px;
+
+        padding:25px 0;
+
+    }
+
+}
+/* AJUSTE LOGO MOBILE */
+
+@media(max-width:768px){
+
+    .logo img{
+
+        width:100px;
+
+    }
+
+    header{
+
+        padding:15px 0;
+
+    }
+
+}
+.footer-item a{
+
+    color:inherit;
+    text-decoration:none;
+
+}
+
+.footer-item a:hover{
+
+    color:#ffd28f;
 
 }
